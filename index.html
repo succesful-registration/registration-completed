@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Entry Verified | Premium Rewards</title>
+    <style>
+        :root { 
+            --accent: #00ff88; 
+            --accent-glow: rgba(0, 255, 136, 0.4);
+            --bg-dark: #080a0f;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+        /* DYNAMIC MESH BACKGROUND */
+        body { 
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(0, 255, 136, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(255, 0, 80, 0.1) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(18, 20, 25, 1) 0px, transparent 100%);
+            color: white; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .app-wrap { width: 100%; max-width: 450px; position: relative; }
+
+        /* MODERN GLASS CARD */
+        .success-card { 
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 40px; 
+            padding: 45px 30px; 
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: cardEntrance 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* GLOWING ICON */
+        .check-wrapper {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 30px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 30px var(--accent-glow);
+            position: relative;
+        }
+
+        .check-wrapper svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--accent);
+            filter: drop-shadow(0 0 10px var(--accent));
+        }
+
+        /* TYPOGRAPHY */
+        h1 { 
+            font-size: 32px; 
+            font-weight: 900; 
+            letter-spacing: -1px; 
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff 30%, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 25px;
+        }
+
+        .description { 
+            color: #94a3b8; 
+            font-size: 16px; 
+            line-height: 1.6; 
+            margin-bottom: 35px; 
+        }
+
+        /* INFORMATION PANEL */
+        .info-panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 25px;
+            text-align: left;
+            position: relative;
+        }
+
+        .info-panel::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 25%; bottom: 25%;
+            width: 3px;
+            background: var(--accent);
+            border-radius: 0 4px 4px 0;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .info-panel b {
+            display: block;
+            color: white;
+            font-size: 15px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-panel p {
+            color: #64748b;
+            font-size: 13.5px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* SUBTLE AMBIENT BLOB */
+        .blob {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--accent);
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.2;
+            top: -50px;
+            right: -50px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-wrap">
+    <div class="blob"></div>
+    
+    <div class="success-card">
+        <div class="check-wrapper">
+            <svg viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+            </svg>
+        </div>
+
+        <div class="badge">Entry System Verified</div>
+
+        <h1>GIVEAWAY ENTERED</h1>
+        
+        <p class="description">
+            Your profile has been successfully synced with our secure database. You are now a confirmed participant in the current selection pool.
+        </p>
+
+        <div class="info-panel">
+            <b>Increase Winning Odds</b>
+            <p>To maximize your probability of selection, you may reopen this link to complete additional tasks. Each verified action adds a unique entry weight to your profile, significantly boosting your ranking in the final draw.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
